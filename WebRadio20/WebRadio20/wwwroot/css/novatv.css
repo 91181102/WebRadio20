@@ -1,0 +1,495 @@
+﻿/* style.css */
+
+/* Reset básico */
+/** {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}*/
+
+/* --- 1. Header Fixo --- */
+.sticky-header {
+  /*position: sticky;
+  top: 0;
+  background-color: #fff;
+  padding: 15px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;*/
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  padding: 10px 20px; /* Menor padding para ficar mais compacto */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Alinha tudo verticalmente no centro */
+  z-index: 1000;
+  height: auto; /* Remove altura fixa, deixa flexível */
+  min-height: 70px; /* Altura mínima para não colapsar */
+}
+
+/* Container do Logo (Esquerda) */
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Espaço entre logo e texto */
+}
+
+/* Caixa da Imagem (Logo) */
+.logo-box img {
+  /*width: 60px; /* Tamanho ajustável */
+  height: 60px;
+  object-fit: contain; /* Mantém a proporção da imagem sem cortar */
+  border-radius: 8px; /* Bordas levemente arredondadas (opcional) */
+  /* Se quiser logo redonda, use: border-radius: 50%; */
+  /*background-color: #f9f9f9; /* Fundo opcional se a logo for transparente */
+}
+
+/* Texto da Marca */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.radio-name {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #d32f2f; /* Cor da sua marca */
+  letter-spacing: -0.5px;
+}
+
+.radio-slogan {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+  font-style: italic; /* Estilo clássico para slogans */
+}
+
+/* --- Responsividade para Mobile --- */
+@media (max-width: 768px) {
+  .sticky-header {
+    flex-direction: column; /* Empilha logo e player no mobile */
+    gap: 10px;
+    padding: 10px;
+    height: auto;
+  }
+
+  .brand-container {
+    flex-direction: column; /* Empilha logo e texto */
+    gap: 5px;
+  }
+
+  .logo-box img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .radio-name {
+    font-size: 1.1rem;
+  }
+
+  .radio-slogan {
+    font-size: 0.75rem;
+  }
+
+  .now-playing-mini {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  color: #d32f2f; /* Cor de destaque (vermelho) */
+}
+
+.now-playing-mini {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #f9f9f9;
+  /*padding: 8px 15px;*/
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.now-playing-mini .song {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.now-playing-mini .artist {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+
+
+.play-btn:hover {
+  background-color: #b71c1c;
+}
+
+/* --- 2. Navegação Principal (Tabs) --- */
+.main-tabs {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 2px solid #e0e0e0;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+.main-tabs button {
+  padding: 15px 25px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.main-tabs button:hover {
+  color: #d32f2f;
+}
+
+.main-tabs button.active {
+  color: #d32f2f;
+  border-bottom: 3px solid #d32f2f;
+}
+
+/* --- 3. Conteúdo da Aba Principal --- */
+.tab-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: none; /* Esconde por padrão, JS ou lógica de HTML mostra o ativo */
+  animation: fadeIn 0.55s; /* duration timing-function delay iteration-count direction fill-mode */
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* --- Bloco de Músicas (Compacto) --- */
+.music-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+
+.music-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.music-tabs button {
+  padding: 8px 15px;
+  background: none;
+  border: none;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.music-tabs button.active {
+  color: #d32f2f;
+  border-bottom: 2px solid #d32f2f;
+}
+
+/* Lista Horizontal Compacta */
+.song-list-horizontal {
+  display: flex;
+  overflow-x: auto; /* Permite rolagem horizontal */
+  gap: 15px;
+  padding-bottom: 10px;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #d32f2f #f1f1f1;
+}
+
+/* Estilo da barra de rolagem (Webkit) */
+.song-list-horizontal::-webkit-scrollbar {
+  height: 6px;
+}
+
+.song-list-horizontal::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.song-list-horizontal::-webkit-scrollbar-thumb {
+  background-color: #d32f2f;
+  border-radius: 3px;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  min-width: 240px; /* Largura fixa para cada item */
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.song-item:hover {
+  transform: translateY(-2px);
+  border-color: #d32f2f;
+}
+
+.small-cover {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  object-fit: cover;
+  margin-right: 12px;
+  background-color: #ddd; 
+}
+
+/* Animação opcional */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Esconde o elemento de áudio padrão do navegador */
+#radio-stream {
+  display: none;
+}
+
+/* Estilização do Botão Play/Pause */
+.play-btn {
+  background-color: #d32f2f; /* Cor da sua marca */
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Círculo perfeito */
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.play-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.1); /* Aumenta um pouco ao passar o mouse */
+}
+
+.play-btn.playing {
+  background-color: #333; /* Muda de cor quando está tocando */
+}
+
+/* Ajuste no container de informações da música */
+.song-info-mini {
+  display: flex;
+  flex-direction: column;
+  margin-right: 15px;
+}
+
+.song-info-mini .song {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #333;
+}
+
+.song-info-mini .artist {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Responsividade para mobile */
+@media (max-width: 600px) {
+  .song-info-mini .song {
+    font-size: 0.9rem;
+  }
+  .song-info-mini .artist {
+    font-size: 0.75rem;
+  }
+  .play-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+}
+
+/* Esconde os conteúdos de música por padrão */
+.sub-music-content {
+  display: none;
+  width: 100%;
+}
+
+/* Mostra apenas o ativo */
+.sub-music-content.active {
+  display: flex; /* Garante que seja flex para a rolagem horizontal */
+}
+
+/* Estilo da lista horizontal */
+.song-list-horizontal {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d32f2f #f1f1f1;
+}
+
+/* Estilo do item da música (Card) */
+.song-item {
+  display: flex;
+  align-items: center;
+  min-width: 220px; /* Largura mínima para caber as informações */
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.song-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-color: #d32f2f;
+}
+
+.small-cover {
+  width: 60px; /* Um pouco maior para caber mais info ao lado */
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-right: 12px;
+  background-color: #ddd;
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  overflow: hidden; /* Evita que texto longo estoure */
+}
+
+.song-info .title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-info .artist {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-info .album {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.song-info .publisher {
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 2px;
+}
+
+/* Estilo da Coluna de Ranking */
+.song-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px; /* Largura fixa para o número */
+  height: 35px;
+  background-color: #d32f2f; /* Cor da sua marca */
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-right: 12px;
+  flex-shrink: 0; /* Impede que o número encolha */
+}
+
+.song-rank span {
+  /* Opcional: ajustar tamanho do número */
+  font-size: 0.95rem;
+}
+
+/* Se quiser destacar o Top 3 com cores diferentes (opcional) */
+.song-item:nth-child(1) .song-rank { background-color: #FFD700; color: #333; } /* Ouro */
+.song-item:nth-child(2) .song-rank { background-color: #C0C0C0; color: #333; } /* Prata */
+.song-item:nth-child(3) .song-rank { background-color: #CD7F32; color: #333; } /* Bronze */
+
+/* --- Tooltip Customizado para Títulos --- */
+
+/* 1. Garante que o elemento tenha conteúdo para o tooltip e permita a sobreposição */
+.title {
+  position: relative; /* Necessário para o pseudo-elemento se posicionar */
+  cursor: help; /* Muda o cursor para "ajuda" ao passar o mouse */
+  
+  /* Mantém a lógica de corte anterior */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2. O Tooltip (Balão) que aparece no hover */
+.title:hover::after {
+  content: attr(title); /* Pega o texto do atributo 'title' */
+  position: absolute;
+  bottom: 100%; /* Aparece acima do elemento */
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza horizontalmente */
+  
+  /* Estilo do Balão */
+  background-color: #333; /* Fundo escuro */
+  color: #fff; /* Texto branco */
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: normal; /* Permite quebra de linha se for muito longo */
+  max-width: 250px; /* Limite de largura para não estourar a tela */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* Sombra suave */
+  z-index: 1000; /* Fica acima de tudo */
+  
+  /* Seta do balão (triângulo na parte de baixo) */
+  content: ""; 
+  /* Nota: Em CSS puro, a seta é feita com bordas. 
+     Como já usamos 'content: attr(title)', vamos usar uma técnica alternativa para a seta: */
+  display: none; /* Esconde o pseudo-elemento padrão se for complexo */
+  
+  /* Simplesmente exibe o texto. Para uma seta complexa, veja a opção 2 abaixo. */
+}

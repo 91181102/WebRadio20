@@ -6,8 +6,18 @@ namespace WebRadio20.Data;
 
 public class DatabaseConnectionFactory
 {
+    /// <summary>
+    /// String de conexão com AWS.
+    /// </summary>
     private readonly string _connectionString;
 
+    /// <summary>
+    /// Cria uma nova instância da classe DatabaseConnectionFactory.
+    /// </summary>
+    /// <param name="configuration"></param>
+    /// <param name="environment"></param>
+    /// <exception cref="InvalidOperationException"></exception>
+    /// <exception cref="FileNotFoundException"></exception>
     public DatabaseConnectionFactory(
         IConfiguration configuration,
         IWebHostEnvironment environment)
@@ -72,6 +82,10 @@ public class DatabaseConnectionFactory
         _connectionString = builder.ConnectionString;
     }
 
+    /// <summary>
+    /// Cria uma nova conexão com o servidor.
+    /// </summary>
+    /// <returns></returns>
     public MySqlConnection CreateConnection()
     {
         return new MySqlConnection(_connectionString);
