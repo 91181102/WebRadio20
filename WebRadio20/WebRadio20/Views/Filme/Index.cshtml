@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Filmoteca";
+}
+
+<section class="filmoteca-section" id="filmoteca-section">
+    <div class="filmoteca-header">
+
+        <div class="filmoteca-header-title">
+            <h2>Mini Mundo Filmes</h2>
+
+            <button type="button"
+                    id="filmoteca-filter-toggle"
+                    class="filmoteca-filter-toggle"
+                    aria-label="Abrir filtros"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+
+       
+            <!--p>Biblioteca de filmes para assistir.</!-->
+        <!-- Filtros -->
+        <div id="filmoteca-filters" class="filmoteca-filters" style="display:grid;">
+            <p class="loading-spinner">Carregando filtros...</p>
+        </div>
+    </div>
+    
+<!-- Lista de Filmes -->
+<div id="filmoteca-list" class="filmoteca-grid" style="display:grid;">        
+    <p class="loading-spinner">Carregando filmes...</p>
+</div>
+
+<!-- Paginação -->
+<div id="filmoteca-pagination" class="filmoteca-pagination">
+</div>
+
+<!-- Detalhes do Filme -->
+<div id="filmoteca-details" class="filmoteca-details" style="display:none;">
+</div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/filmoteca.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/filmes.js" asp-append-version="true"></script>
+}

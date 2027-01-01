@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/news.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/novatv.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebRadio20.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
@@ -25,12 +27,39 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">Notícias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Filmes">Filmoteca</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
                 </div>
             </div>
+
+            <div class="now-playing-mini">
+                <!-- Se quiser mostrar a capa pequena no topo -->
+                <img id="cover-mini"
+                     src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIr-5g6jBC-pI7WchGZDKW8Jjp4U3KbNRQaGDU463H9hx04rIvCjhkMoXF4VxnlmLMSJHABZUE46r34IaCZs0BwExpAWoQvGtX_SAxN9DvPeMvd7pXt3Zia9a5dXNDjapYvpLdKMkjJ92G-2oq_SP08dgpbEp-eOOU_MD9cZpWvVdjXx1uvxTdCL897Zo/s480/No-Cover.png"
+                     alt="Capa" class="small-cover" style="margin-right: 10px;"
+                     onerror="this.src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIr-5g6jBC-pI7WchGZDKW8Jjp4U3KbNRQaGDU463H9hx04rIvCjhkMoXF4VxnlmLMSJHABZUE46r34IaCZs0BwExpAWoQvGtX_SAxN9DvPeMvd7pXt3Zia9a5dXNDjapYvpLdKMkj';">
+                <div class="song-info-mini">
+                    <span class="song" id="track-title">Carregando...</span>
+                    <span class="artist" id="track-artist">Mundial FM</span>
+                </div>
+                <audio src="https://stream.zeno.fm/hfnefhph11zuv" controls="controls" autoplay="autoplay"></audio>
+                <button id="play-btn" class="play-btn">▶</button>
+            </div>
         </nav>
+       
     </header>
     <div class="container">
         <main role="main" class="pb-3">
@@ -43,6 +72,8 @@
             &copy; 2026 - WebRadio20 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

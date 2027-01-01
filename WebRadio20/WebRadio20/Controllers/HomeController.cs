@@ -72,6 +72,11 @@ namespace WebRadio20.Controllers
             return View();
         }
 
+        [HttpGet("/Filmes")]
+        public IActionResult Filmes()
+        {
+            return View("~/Views/Filme/Index.cshtml");
+        }
         public IActionResult Privacy()
         {
             return View();
